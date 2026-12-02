@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#3E9F2D">
+  <meta name="description" content="POLARIS is a standalone ice depth measurement and rink history demo.">
+  <title>POLARIS | Ice Depth Demo</title>
+  <link rel="stylesheet" href="styles.css?v=direct-entry-20261130">
+</head>
+<body>
+    <header class="topbar">
+    <div class="mobile-brand"><span class="brand-mark" aria-hidden="true">✦</span><span>POLARIS</span><span class="demo-badge">DEMO</span></div>
+    <nav class="page-nav" aria-label="Main navigation"><button class="page-nav-button is-active" id="nav-new-check" type="button">New check</button><button class="page-nav-button" id="nav-history" type="button">Past readings</button><a class="page-nav-button" href="https://operations.nprestonsmith.com">The Operations App ↗</a></nav>
+  </header>
+
+  <main>
+    <audio id="reading-chime" src="freesound_community-ding-36029.mp3" preload="auto"></audio>
+    <section class="setup" id="setup" aria-label="Ice check setup">
+      <div class="home-layout">
+        <div class="home-copy">
+          <p class="home-kicker"><span class="brand-mark" aria-hidden="true">✦</span><span class="wide-kicker">POLARIS <span class="kicker-divider">·</span> DEMO MODE</span><span class="narrow-kicker">READY WHEN YOU ARE</span></p>
+          <h1><span class="wide-title">Every reading starts with a better view.</span><span class="narrow-title">Start an<br>ice check.</span></h1>
+          <p class="home-description wide-description">Open a rink map, follow the numbered points, and keep every check easy to review.</p>
+          <p class="home-description narrow-description">Pick your location. We’ll take you straight to the rink map.</p>
+          <div class="setup-controls">
+            <label class="field asset-field"><span>StarCenter</span><select id="asset-select"><option value="Euless">Euless</option><option value="Farmers Branch">Farmers Branch</option><option value="Frisco">Frisco</option><option value="Mansfield">Mansfield</option><option value="McKinney">McKinney</option><option value="Northlake">Northlake</option><option value="Plano">Plano</option><option value="Richardson">Richardson</option><option value="Valley Ranch">Valley Ranch</option></select></label>
+            <label class="field pad-field"><span>Rink</span><select id="pad-select"><option>Lehtinen Rink</option><option>Zubov Rink</option></select></label>
+            <label class="field depth-field"><span>Depth count</span><select id="depth-select"><option>29-Point</option><option>17-Point</option><option>27-Point</option><option>37-Point</option></select></label>
+            <button class="action-button start-button" id="start-button">Start depth check <span aria-hidden="true">→</span></button>
+            <button class="action-button reset-button" id="reset-button">Reset</button>
+          </div>
+          <section class="cloud-panel" aria-label="Cloud check history">
+            <p class="cloud-help" id="cloud-status">Sign in to securely save checks to the Operations App account.</p>
+            <div class="cloud-signin" id="cloud-signin">
+              <label class="cloud-field">Email<input id="cloud-email" type="email" autocomplete="username" placeholder="you@example.com"></label>
+              <label class="cloud-field">Password<input id="cloud-password" type="password" autocomplete="current-password" minlength="8" placeholder="At least 8 characters"></label>
+              <div class="cloud-actions"><button class="cloud-button" id="cloud-sign-in" type="button">Sign in</button><button class="cloud-button secondary" id="cloud-sign-up" type="button">Create account</button></div>
+            </div>
+            <div class="cloud-account" id="cloud-account" hidden>
+              <div class="cloud-account-heading"><span id="cloud-account-email"></span><button class="cloud-sign-out" id="cloud-sign-out" type="button">Sign out</button></div>
+              <label class="cloud-field saved-check-field">Saved checks<select id="saved-check-select"><option value="">No saved checks yet</option></select></label>
+              <button class="cloud-button secondary" id="load-saved-check" type="button" disabled>Reopen selected check</button>
+            </div>
+          </section>
+        </div>
+        <div class="home-visual" aria-hidden="true">
+          <div class="hero-rink"><span class="hero-line"></span><span class="hero-center"></span><i class="hero-point point-one"></i><i class="hero-point point-two"></i><i class="hero-point point-three"></i><i class="hero-point point-four"></i><i class="hero-point point-five"></i><i class="hero-point point-six"></i></div>
+          <p class="visual-caption"><span id="selected-location-caption">EULESS</span> <span>·</span> <span id="selected-rink-caption">LEHTINEN RINK</span> <span>·</span> <span id="selected-depth-caption">29 POINTS</span></p>
+        </div>
+        <p class="home-footnote"><span id="point-count-note">29 measurement points</span><span>Draft readings stay in this browser</span></p>
+      </div>
+    </section>
+
+    <section class="rink-stage" id="rink-stage" aria-label="Ice depth measurement map">
+      <div class="rink-viewport">
+        <svg class="rink-art" viewBox="0 0 1600 690" role="img" aria-label="Nieuwendyk Rink diagram">
+          <defs>
+            <clipPath id="rink-clip"><rect x="38" y="28" width="1524" height="634" rx="190" /></clipPath>
+          </defs>
+          <rect class="rink-border" x="38" y="28" width="1524" height="634" rx="190" />
+          <g clip-path="url(#rink-clip)" class="rink-markings">
+            <path class="rink-center-line" d="M800 20V670" />
+            <path class="rink-blue-line" d="M590 22V666 M1010 22V666" />
+            <circle class="rink-circle" cx="800" cy="345" r="112" />
+            <circle class="rink-circle" cx="290" cy="190" r="94"/><circle class="rink-circle" cx="1310" cy="190" r="94"/>
+            <circle class="rink-circle" cx="290" cy="500" r="94"/><circle class="rink-circle" cx="1310" cy="500" r="94"/>
+            <path class="rink-crease" d="M92 287h88v116H92z M1420 287h88v116h-88z" />
+            <path class="rink-goal-line" d="M150 30V660 M1450 30V660" />
+            <text class="rink-label" x="1020" y="80">NIEUWENDYK RINK</text>
+          </g>
+        </svg>
+        <div class="markers" id="markers"></div>
+        <div class="point-editor" id="point-editor" hidden>
+          <div class="editor-point" id="editor-point">#1</div>
+          <label class="visually-hidden" for="reading-input">Ice depth reading</label>
+          <div class="reading-entry"><input id="reading-input" type="number" min="0" step="0.01" placeholder="Enter depth" inputmode="decimal"><span>in</span></div>
+          <div class="editor-actions"><button class="save-button" id="save-reading">Save</button><button class="clear-button" id="clear-reading">Clear</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="history-page" id="history-page" aria-label="Previous ice readings" hidden>
+      <div class="history-heading"><div><p class="history-kicker">POLARIS · CHECK HISTORY</p><h1>Ice depth over time</h1><p>Choose a rink and depth count, then scrub through saved checks to watch each point change.</p></div></div>
+      <div class="history-controls">
+        <label>Rink and depth series<select id="history-series"><option value="">Choose a saved series</option></select></label>
+        <div class="history-status" id="history-status" role="status">Sign in and submit checks to build a timeline.</div>
+      </div>
+      <div class="history-map-wrap" id="history-map-wrap" hidden><div class="history-map-heading"><div><h2 id="history-map-title">Ice depth map</h2><p id="history-date">Select a saved check</p></div><div class="heat-legend"><span>Shallower</span><i></i><span>Deeper</span></div></div>
+        <div class="history-view-toggle" role="group" aria-label="Heat map view"><button id="history-flat-view" class="view-choice is-active" type="button" aria-pressed="true">Top-down</button><button id="history-terrain-view" class="view-choice" type="button" aria-pressed="false">Isometric terrain</button></div>
+        <div id="history-flat-map"><div class="rink-viewport history-rink-viewport"><svg class="rink-art history-rink-art" viewBox="0 0 1600 690" role="img" aria-label="Rink heat map"><defs><clipPath id="history-rink-clip"><rect x="38" y="28" width="1524" height="634" rx="190" /></clipPath></defs><rect class="rink-border" x="38" y="28" width="1524" height="634" rx="190"/><g clip-path="url(#history-rink-clip)" class="rink-markings"><path class="rink-center-line" d="M800 20V670"/><path class="rink-blue-line" d="M590 22V666 M1010 22V666"/><circle class="rink-circle" cx="800" cy="345" r="112"/><circle class="rink-circle" cx="290" cy="190" r="94"/><circle class="rink-circle" cx="1310" cy="190" r="94"/><circle class="rink-circle" cx="290" cy="500" r="94"/><circle class="rink-circle" cx="1310" cy="500" r="94"/><path class="rink-crease" d="M92 287h88v116H92z M1420 287h88v116h-88z"/><path class="rink-goal-line" d="M150 30V660 M1450 30V660"/></g></svg><div class="history-heat-points" id="history-heat-points"></div></div></div>
+        <div class="terrain-controls" id="terrain-controls" hidden><label>View angle <output id="terrain-angle-output" for="terrain-angle">45°</output><input id="terrain-angle" type="range" min="0" max="360" value="45" step="1" aria-label="Terrain view angle"></label><label>Relief strength <output id="terrain-relief-output" for="terrain-relief">24 px/in</output><input id="terrain-relief" type="range" min="0" max="80" value="24" step="1" aria-label="Terrain height scale in pixels per inch"></label><span class="drag-hint">Drag the terrain to rotate it</span></div>
+        <div class="terrain-frame" id="history-terrain-map" hidden><canvas id="terrain-canvas" role="img" aria-label="Isometric rink terrain showing ice depth change. Drag horizontally to rotate the view."></canvas></div>
+        <div class="timeline"><div class="timeline-labels"><span id="timeline-start">Earlier</span><strong id="timeline-current">Check 1 of 1</strong><span id="timeline-end">Later</span></div><input id="history-slider" type="range" min="0" max="0" value="0" step="0" aria-label="Scrub through ice depth checks"><div class="timeline-actions"><button class="play-timeline" id="play-timeline" type="button" disabled>▶ Play timeline</button><span id="timeline-reading-count"></span></div></div>
+      </div>
+      <div class="history-empty" id="history-empty">Your submitted readings will appear here as an interactive timeline.</div>
+    </section>
+
+    <div class="submit-row" id="submit-row" hidden>
+      <p id="submit-summary">All points have readings.</p>
+      <button class="action-button submit-check-button" id="submit-check" type="button">Submit and save as PDF</button>
+    </div>
+    <section class="print-report" id="print-report" aria-label="Completed ice depth check report" hidden></section>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </main>
+  <script src="app.js?v=demo-27-v2"></script>
+</body>
+</html>
